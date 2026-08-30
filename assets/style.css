@@ -1,0 +1,85 @@
+/* Main application background */
+.stApp {
+    background:
+        radial-gradient(circle at top left, #eef2ff, transparent 35%),
+        linear-gradient(135deg, #f8fafc, #f1f5f9);
+}
+
+/* Main content width and spacing */
+.block-container {
+    max-width: 1100px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+}
+
+/* Main heading */
+h1 {
+    color: #1e293b;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Secondary headings */
+h2,
+h3 {
+    color: #334155;
+}
+
+/* Sidebar */
+section[data-testid="stSidebar"] {
+    background: #ffffff;
+    border-right: 1px solid #e2e8f0;
+}
+
+/* Metric cards */
+div[data-testid="stMetric"] {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+}
+
+/* Task expandable cards */
+div[data-testid="stExpander"] {
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+    overflow: hidden;
+}
+
+/* Text fields and select boxes */
+div[data-baseweb="input"] > div,
+div[data-baseweb="select"] > div,
+textarea {
+    border-radius: 10px !important;
+}
+
+/* Standard buttons */
+div.stButton > button,
+div.stFormSubmitButton > button {
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+/* Button hover effect */
+div.stButton > button:hover,
+div.stFormSubmitButton > button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.2);
+}
+
+/* Main form button */
+div.stFormSubmitButton > button {
+    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    color: white;
+}
+
+/* Horizontal separators */
+hr {
+    border-color: #e2e8f0;
+}
