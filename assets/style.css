@@ -1,85 +1,390 @@
-/* Main application background */
+/* ---------- Dark theme palette ---------- */
+
+:root {
+    --primary: #8b7cff;
+    --primary-light: #a99eff;
+    --primary-dark: #6f5eea;
+
+    --background: #0d0f17;
+    --background-soft: #121520;
+    --surface: #181b27;
+    --surface-hover: #1e2231;
+
+    --text: #f2f3f8;
+    --muted: #a4a8b8;
+    --border: #2a2e3d;
+
+    --success: #39c693;
+    --danger: #ef6464;
+}
+
+/* ---------- Main application ---------- */
+
 .stApp {
     background:
-        radial-gradient(circle at top left, #eef2ff, transparent 35%),
-        linear-gradient(135deg, #f8fafc, #f1f5f9);
+        radial-gradient(
+            circle at 5% 5%,
+            rgba(139, 124, 255, 0.15),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 95% 15%,
+            rgba(91, 73, 220, 0.12),
+            transparent 25%
+        ),
+        var(--background);
+
+    color: var(--text);
 }
 
-/* Main content width and spacing */
 .block-container {
-    max-width: 1100px;
+    max-width: 1150px;
     padding-top: 2rem;
-    padding-bottom: 3rem;
+    padding-bottom: 4rem;
 }
 
-/* Main heading */
+/* ---------- Text ---------- */
+
 h1 {
-    color: #1e293b;
-    font-weight: 800;
-    letter-spacing: -1px;
+    color: var(--text) !important;
+    font-size: 2.5rem !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.3rem !important;
 }
 
-/* Secondary headings */
 h2,
 h3 {
-    color: #334155;
+    color: var(--text) !important;
+    font-weight: 700 !important;
 }
 
-/* Sidebar */
+p,
+label,
+.stMarkdown {
+    color: var(--muted);
+}
+
+div[data-testid="stMarkdownContainer"] p,
+div[data-testid="stMarkdownContainer"] li {
+    color: var(--muted);
+}
+
+/* ---------- Sidebar ---------- */
+
 section[data-testid="stSidebar"] {
-    background: #ffffff;
-    border-right: 1px solid #e2e8f0;
+    background: rgba(18, 21, 32, 0.98);
+    border-right: 1px solid var(--border);
 }
 
-/* Metric cards */
-div[data-testid="stMetric"] {
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid #e2e8f0;
-    border-radius: 16px;
-    padding: 18px;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+section[data-testid="stSidebar"] > div {
+    padding-top: 1.5rem;
 }
 
-/* Task expandable cards */
-div[data-testid="stExpander"] {
-    background: rgba(255, 255, 255, 0.92);
-    border: 1px solid #e2e8f0;
-    border-radius: 14px;
-    margin-bottom: 12px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
-    overflow: hidden;
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] label {
+    color: var(--text) !important;
 }
 
-/* Text fields and select boxes */
+/* ---------- Forms ---------- */
+
+div[data-testid="stForm"] {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 1rem;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+}
+
+/* Input containers */
+
 div[data-baseweb="input"] > div,
 div[data-baseweb="select"] > div,
-textarea {
-    border-radius: 10px !important;
+div[data-baseweb="textarea"] > div {
+    background: var(--background-soft) !important;
+    border-color: var(--border) !important;
+    border-radius: 11px !important;
 }
 
-/* Standard buttons */
+/* Input text */
+
+input,
+textarea {
+    color: var(--text) !important;
+    background: var(--background-soft) !important;
+    caret-color: var(--primary-light) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #74798c !important;
+}
+
+/* Select-box text */
+
+div[data-baseweb="select"] span {
+    color: var(--text) !important;
+}
+
+/* Focused fields */
+
+div[data-baseweb="input"] > div:focus-within,
+div[data-baseweb="select"] > div:focus-within,
+div[data-baseweb="textarea"] > div:focus-within {
+    border-color: var(--primary) !important;
+    box-shadow: 0 0 0 3px rgba(139, 124, 255, 0.15) !important;
+}
+
+/* Select-box menu */
+
+ul[role="listbox"] {
+    background: var(--surface) !important;
+    border: 1px solid var(--border);
+}
+
+li[role="option"] {
+    color: var(--text) !important;
+    background: var(--surface) !important;
+}
+
+li[role="option"]:hover {
+    background: var(--surface-hover) !important;
+}
+
+/* ---------- Date input ---------- */
+
+div[data-testid="stDateInput"] input {
+    color: var(--text) !important;
+}
+
+/* ---------- Checkboxes ---------- */
+
+div[data-testid="stCheckbox"] label,
+div[data-testid="stCheckbox"] p {
+    color: var(--text) !important;
+}
+
+/* ---------- Dashboard metric cards ---------- */
+
+div[data-testid="stMetric"] {
+    min-height: 115px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 34, 49, 0.96),
+        rgba(24, 27, 39, 0.96)
+    );
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    transform: translateY(-3px);
+    border-color: rgba(139, 124, 255, 0.65);
+    box-shadow: 0 17px 42px rgba(0, 0, 0, 0.35);
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--muted);
+    font-weight: 600;
+}
+
+div[data-testid="stMetricLabel"] p {
+    color: var(--muted) !important;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--primary-light);
+    font-weight: 800;
+}
+
+/* ---------- Task cards ---------- */
+
+div[data-testid="stExpander"] {
+    background: linear-gradient(
+        145deg,
+        rgba(30, 34, 49, 0.98),
+        rgba(24, 27, 39, 0.98)
+    );
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+    overflow: hidden;
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+div[data-testid="stExpander"]:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 124, 255, 0.55);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.32);
+}
+
+div[data-testid="stExpander"] details summary {
+    padding: 0.35rem 0.7rem;
+    color: var(--text) !important;
+    font-weight: 650;
+}
+
+div[data-testid="stExpander"] details summary p {
+    color: var(--text) !important;
+}
+
+/* ---------- Buttons ---------- */
+
 div.stButton > button,
 div.stFormSubmitButton > button {
-    border: none;
-    border-radius: 10px;
-    font-weight: 600;
-    transition: all 0.2s ease;
+    min-height: 42px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: var(--surface-hover);
+    color: var(--text);
+    font-weight: 650;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        border-color 0.18s ease,
+        background 0.18s ease;
 }
 
-/* Button hover effect */
-div.stButton > button:hover,
-div.stFormSubmitButton > button:hover {
+div.stButton > button p,
+div.stFormSubmitButton > button p {
+    color: inherit !important;
+}
+
+div.stButton > button:hover {
+    color: var(--primary-light);
+    border-color: var(--primary);
+    background: #24283a;
     transform: translateY(-1px);
-    box-shadow: 0 6px 14px rgba(79, 70, 229, 0.2);
+    box-shadow: 0 8px 18px rgba(139, 124, 255, 0.16);
 }
 
-/* Main form button */
 div.stFormSubmitButton > button {
-    background: linear-gradient(135deg, #4f46e5, #7c3aed);
+    width: 100%;
     color: white;
+    border: none;
+    background: linear-gradient(
+        135deg,
+        var(--primary-dark),
+        var(--primary)
+    );
+    box-shadow: 0 9px 20px rgba(111, 94, 234, 0.28);
 }
 
-/* Horizontal separators */
+div.stFormSubmitButton > button:hover {
+    color: white;
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        var(--primary-light)
+    );
+    transform: translateY(-1px);
+    box-shadow: 0 12px 25px rgba(139, 124, 255, 0.36);
+}
+
+/* Delete button */
+
+div.stButton > button[kind="primary"] {
+    color: white;
+    border-color: transparent;
+    background: var(--danger);
+}
+
+div.stButton > button[kind="primary"]:hover {
+    color: white;
+    background: #ff7373;
+    box-shadow: 0 9px 20px rgba(239, 100, 100, 0.25);
+}
+
+/* Disabled buttons */
+
+button:disabled {
+    opacity: 0.45 !important;
+    cursor: not-allowed !important;
+}
+
+/* ---------- Notifications ---------- */
+
+div[data-testid="stAlert"] {
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+div[data-testid="stAlert"] p {
+    color: inherit !important;
+}
+
+/* ---------- Divider ---------- */
+
 hr {
-    border-color: #e2e8f0;
+    margin: 1.7rem 0 !important;
+    border-color: var(--border) !important;
+}
+
+/* ---------- Streamlit header ---------- */
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+button[data-testid="stBaseButton-headerNoPadding"] {
+    color: var(--text);
+}
+
+/* Hide default Streamlit menu and footer */
+
+#MainMenu {
+    visibility: hidden;
+}
+
+footer {
+    visibility: hidden;
+}
+
+/* ---------- Scrollbar ---------- */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #34384a;
+    border: 2px solid var(--background);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-dark);
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding-top: 1.2rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    h1 {
+        font-size: 2rem !important;
+    }
+
+    div[data-testid="stMetric"] {
+        min-height: 95px;
+    }
 }
